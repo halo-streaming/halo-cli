@@ -1,7 +1,7 @@
 use anyhow::Result;
 use base32::Alphabet;
 use clap::{Parser, Subcommand};
-use halo::{Keypair, Publisher, Ticket, decode_ticket, parse_ticket, subscribe};
+use halo::{Keypair, Publisher, Ticket, decode_ticket, parse_ticket, subscribe_with_discovery};
 use std::net::SocketAddr;
 use tracing::{Level, event};
 use tracing_subscriber::EnvFilter;
@@ -70,7 +70,8 @@ async fn main() -> Result<()> {
             discovery,
         } => {
             eprintln!("Publishing {video_path}");
-            let publisher = Publisher::bind(&video_path, keypair.node_id(), discovery).await?;
+            let publisher =
+                Publisher::bind_with_discovery(&video_path, keypair.node_id(), discovery).await?;
             eprintln!("Publisher ticket: {}", publisher.ticket());
             tokio::select! {
                 res = publisher.run() => res?,
@@ -82,7 +83,7 @@ async fn main() -> Result<()> {
             eprintln!("Subscribing to {ticket}");
             let addr = parse_ticket(&ticket)?;
             tokio::select! {
-                res = subscribe(addr, tokio::io::stdout(), discovery) => res?,
+                res = subscribe_with_discovery(addr, tokio::io::stdout(), discovery) => res?,
                 _ = tokio::signal::ctrl_c() => {}
             }
         }
