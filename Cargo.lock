@@ -838,26 +838,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "halo-cli"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "base32",
- "clap",
- "halod",
- "tokio",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "halod"
+name = "halo"
 version = "0.1.0"
 dependencies = [
  "anyhow",
  "base32",
  "bytes",
- "clap",
  "ed25519-dalek",
  "local-ip-address",
  "moq-native-ietf",
@@ -873,8 +859,20 @@ dependencies = [
  "tempfile",
  "tokio",
  "tracing",
- "tracing-subscriber",
  "url",
+]
+
+[[package]]
+name = "halo-cli"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "base32",
+ "clap",
+ "halo",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]
