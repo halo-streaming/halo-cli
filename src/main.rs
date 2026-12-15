@@ -1,7 +1,7 @@
 use anyhow::Result;
 use base32::Alphabet;
 use clap::{Parser, Subcommand};
-use halo::{Keypair, Publisher, Ticket, decode_ticket, parse_ticket, subscribe_with_discovery};
+use halo::{Keypair, Publisher, Ticket, decode_ticket, subscribe_with_discovery};
 use std::net::SocketAddr;
 use tracing::{Level, event};
 use tracing_subscriber::EnvFilter;
@@ -81,9 +81,9 @@ async fn main() -> Result<()> {
         Commands::Subscribe { ticket, discovery } => {
             // Printing anything to stdout can corrupt the pipe to ffplay
             eprintln!("Subscribing to {ticket}");
-            let addr = parse_ticket(&ticket)?;
+            let decoded = decode_ticket(&ticket)?;
             tokio::select! {
-                res = subscribe_with_discovery(addr, tokio::io::stdout(), discovery) => res?,
+                res = subscribe_with_discovery(&decoded, keypair.node_id(), tokio::io::stdout(), discovery) => res?,
                 _ = tokio::signal::ctrl_c() => {}
             }
         }
