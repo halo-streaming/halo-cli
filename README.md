@@ -1,6 +1,6 @@
 # halo-cli
 
-CLI frontend for the [`halo`](../halod) MoQ video streaming crate.
+CLI frontend for the [`halo`](../halo) MoQ video streaming crate.
 
 ## Usage
 

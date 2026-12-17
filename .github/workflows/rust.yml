@@ -16,7 +16,16 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+      with:
+        path: halo-cli
+    - uses: actions/checkout@v4
+      with:
+        repository: halo-streaming/halo
+        ref: main
+        path: halo
     - name: Build
+      working-directory: halo-cli
       run: cargo build --verbose
     - name: Run tests
+      working-directory: halo-cli
       run: cargo test --verbose
